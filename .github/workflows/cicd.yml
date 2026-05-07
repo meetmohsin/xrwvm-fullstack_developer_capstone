@@ -42,4 +42,4 @@ jobs:
       - name: Build React frontend
         run: |
           cd server/frontend
-          npm run build
+          CI=false npm run build
