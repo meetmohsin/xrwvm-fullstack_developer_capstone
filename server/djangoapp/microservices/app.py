@@ -1,7 +1,13 @@
+import json
+from pathlib import Path
+
+import nltk
 from flask import Flask
 from nltk.sentiment import SentimentIntensityAnalyzer
-import json
+
 app = Flask("Sentiment Analyzer")
+
+nltk.data.path.append(str(Path(__file__).resolve().parent))
 
 sia = SentimentIntensityAnalyzer()
 
@@ -32,4 +38,4 @@ def analyze_sentiment(input_txt):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=5050)

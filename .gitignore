@@ -36,6 +36,8 @@ MANIFEST
 # Installer logs
 pip-log.txt
 pip-delete-this-directory.txt
+*.out.txt
+*.err.txt
 
 # Unit test / coverage reports
 htmlcov/
@@ -60,6 +62,7 @@ coverage.xml
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
+!server/db.sqlite3
 
 # Flask stuff:
 instance/
@@ -109,6 +112,13 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+
+# Node
+node_modules/
+
+# React build needed by Django templates
+!server/frontend/build/
+!server/frontend/build/**
 
 # Spyder project settings
 .spyderproject

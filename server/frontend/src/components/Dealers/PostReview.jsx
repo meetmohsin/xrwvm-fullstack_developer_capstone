@@ -34,7 +34,7 @@ const PostReview = () => {
 
     let model_split = model.split(" ");
     let make_chosen = model_split[0];
-    let model_chosen = model_split[1];
+    let model_chosen = model_split.slice(1).join(" ");
 
     let jsoninput = JSON.stringify({
       "name": name,
@@ -102,9 +102,9 @@ const PostReview = () => {
       <div className='input_field'>
       Car Make 
       <select name="cars" id="cars" onChange={(e) => setModel(e.target.value)}>
-      <option value="" selected disabled hidden>Choose Car Make and Model</option>
+      <option value="" disabled hidden>Choose Car Make and Model</option>
       {carmodels.map(carmodel => (
-          <option value={carmodel.CarMake+" "+carmodel.CarModel}>{carmodel.CarMake} {carmodel.CarModel}</option>
+          <option key={carmodel.id} value={carmodel.CarMake+" "+carmodel.CarModel}>{carmodel.CarMake} {carmodel.CarModel}</option>
       ))}
       </select>        
       </div >

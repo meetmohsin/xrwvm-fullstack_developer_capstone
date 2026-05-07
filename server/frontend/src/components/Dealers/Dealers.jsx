@@ -53,6 +53,7 @@ return(
       <Header/>
 
      <table className='table'>
+      <tbody>
       <tr>
       <th>ID</th>
       <th>Dealer Name</th>
@@ -61,7 +62,7 @@ return(
       <th>Zip</th>
       <th>
       <select name="state" id="state" onChange={(e) => filterDealers(e.target.value)}>
-      <option value="" selected disabled hidden>State</option>
+      <option value="" disabled hidden>State</option>
       <option value="All">All States</option>
       {states.map(state => (
           <option value={state}>{state}</option>
@@ -75,7 +76,7 @@ return(
       }
       </tr>
      {dealersList.map(dealer => (
-        <tr>
+        <tr key={dealer['id']}>
           <td>{dealer['id']}</td>
           <td><a href={'/dealer/'+dealer['id']}>{dealer['full_name']}</a></td>
           <td>{dealer['city']}</td>
@@ -88,7 +89,8 @@ return(
           }
         </tr>
       ))}
-     </table>;
+      </tbody>
+     </table>
   </div>
 )
 }
